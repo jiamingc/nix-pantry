@@ -7,7 +7,7 @@
 }:
 {
   imports = [
-    inputs.public.nixosModules.flavors.basic
+    inputs.self.nixosModules.flavors.basic
     "${inputs.nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
   ];
 
