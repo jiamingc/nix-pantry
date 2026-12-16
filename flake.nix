@@ -33,6 +33,7 @@
           oci = (import ./nixosModules/flavors/oci) { inherit inputs; };
           gce = (import ./nixosModules/flavors/gce) { inherit inputs; };
           wyse = (import ./nixosModules/flavors/wyse) { inherit inputs; };
+          aws = (import ./nixosModules/flavors/aws) { inherit inputs; };
           installer = (import ./nixosModules/flavors/installer) { inherit inputs; };
         };
         traits = {
