@@ -11,12 +11,27 @@ lib.mkMerge [
           "$hostname"
           "$localip"
           "$shlvl"
-          "$singularity"
-          "$kubernetes"
           "$directory"
           "$character"
         ];
-        right_format = "$all";
+        right_format = lib.concatStrings [
+          "$vcs"
+
+          "$nix_shell"
+          "$mise"
+
+          "$container"
+          "$netns"
+
+          "$aws"
+          "$gcloud"
+          "$openstack"
+          "$azure"
+          "$scaleway"
+
+          "$cmd_duration"
+          "$jobs"
+        ];
         add_newline = false;
 
         line_break.disabled = true;
@@ -49,6 +64,13 @@ lib.mkMerge [
           impure_msg = "";
           pure_msg = "pure";
           unknown_msg = "unknown";
+        };
+
+        vcs = {
+          order = [
+            "jj"
+            "git"
+          ];
         };
       };
     };
