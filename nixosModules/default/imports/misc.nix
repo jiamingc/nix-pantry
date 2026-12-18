@@ -36,5 +36,5 @@
   security.pam.services.swaylock.rules.auth.fprintd.order = 11800;
 
   # Require password for first login
-  security.pam.services.ly.rules.auth.fprintd.enable = lib.mkForce false;
+  security.pam.services.login.rules.auth.fprintd.enable = lib.mkForce false;
 }
