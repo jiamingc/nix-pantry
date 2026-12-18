@@ -1,5 +1,5 @@
 {
-  description = "Base module for nixos configuration";
+  description = "Collection of stuff for NixOS";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
