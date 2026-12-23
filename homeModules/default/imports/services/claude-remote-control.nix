@@ -15,7 +15,7 @@ in
 
     projectsDir = lib.mkOption {
       type = lib.types.str;
-      default = "config.xdg.userDirs.projects";
+      default = config.xdg.userDirs.projects;
       description = "Parent directory for projects";
     };
 
