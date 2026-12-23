@@ -39,14 +39,13 @@ in
       Service = {
         Type = "exec";
         WorkingDirectory = "${cfg.projectsDir}/%i";
-        Environment = [
-          "PATH=${config.home.profileDirectory}/bin:/run/wrappers/bin:/run/current-system/sw/bin:/usr/local/bin:/usr/bin:/bin"
-        ];
         ExecStartPre =
           let
-            claudeJsonPath = "${lib.removeSuffix "/.claude" config.programs.claude-code.configDir}/.claude.json";
+            claudeJsonPath = "${
+              config.home.sessionVariables.CLAUDE_CONFIG_DIR or config.home.homeDirectory
+            }/.claude.json";
             checkTrust = pkgs.writeShellScript "claude-remote-control-check-trust" ''
-              project=$(${pkgs.coreutils}/bin/realpath -e -- "$1") || exit 1
+              project=$(${lib.getExe' pkgs.coreutils "realpath"} -e -- "$1") || exit 1
 
               if ! ${lib.getExe pkgs.jq} -e --arg project "$project" \
                   '.projects[$project].hasTrustDialogAccepted == true' "${claudeJsonPath}" >/dev/null; then
@@ -56,7 +55,7 @@ in
             '';
           in
           ''${checkTrust} "${cfg.projectsDir}/%i"'';
-        ExecStart = "${lib.getExe cfg.package} remote-control --name=%H-%i --spawn=same-dir";
+        ExecStart = "${lib.getExe pkgs.bash} -lc 'exec ${lib.getExe cfg.package} remote-control --name=%H-%i --spawn=same-dir'";
         KillMode = "mixed";
         Restart = "always";
         RestartSec = 30;
