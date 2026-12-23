@@ -44,12 +44,12 @@ in
         ];
         ExecStartPre =
           let
-            # Exits 1 unless Claude Code already trusts the given repo root.
+            claudeJsonPath = "${lib.removeSuffix "/.claude" config.programs.claude-code.configDir}/.claude.json";
             checkTrust = pkgs.writeShellScript "claude-remote-control-check-trust" ''
               project=$(${pkgs.coreutils}/bin/realpath -e -- "$1") || exit 1
 
               if ! ${lib.getExe pkgs.jq} -e --arg project "$project" \
-                  '.projects[$project].hasTrustDialogAccepted == true' "$HOME/.claude.json" >/dev/null; then
+                  '.projects[$project].hasTrustDialogAccepted == true' "${claudeJsonPath}" >/dev/null; then
                 echo "Not trusted: $project (run 'claude' there once and accept the prompt)" >&2
                 exit 1
               fi
