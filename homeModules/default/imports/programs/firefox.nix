@@ -88,6 +88,7 @@ lib.mkMerge [
                 };
                 toOverwrite = {
                   filterLists = [
+                    # Default filters
                     "user-filters"
                     "ublock-filters"
                     "ublock-badware"
@@ -98,6 +99,12 @@ lib.mkMerge [
                     "easyprivacy"
                     "urlhaus-1"
                     "plowe-0"
+
+                    # Cookie consent forms
+                    "fanboy-cookiemonster"
+                    "ublock-cookies-easylist"
+
+                    # My public list
                     "https://jiamingc.github.io/ublock-filters/filters.txt"
                   ];
                 };
