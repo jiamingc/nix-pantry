@@ -38,6 +38,7 @@
         };
         traits = {
           microvm-host = (import ./nixosModules/traits/microvm-host) { inherit inputs; };
+          bootstrap = (import ./nixosModules/traits/bootstrap) { inherit inputs; };
         };
       };
       homeModules = {
