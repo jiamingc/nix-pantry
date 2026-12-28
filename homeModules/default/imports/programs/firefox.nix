@@ -60,7 +60,6 @@ lib.mkMerge [
               "{446900e4-71c2-419f-a6a7-df9c091e268b}"
               "sponsorBlocker@ajay.app"
               "search@kagi.com"
-              "keyword-commands@jiaming"
             ]
             (extensionId: {
               installation_mode = "force_installed";
@@ -109,72 +108,6 @@ lib.mkMerge [
                   ];
                 };
               };
-            "keyword-commands@jiaming" = {
-              settings = {
-                commands = {
-                  g = {
-                    type = "bookmark";
-                    url = "https://www.google.com/?hl=en&lr=lang_en";
-                    searchUrlTemplate = "https://www.google.com/search?q={argsUriEncoded}&hl=en&lr=lang_en";
-                  };
-                  ddg = {
-                    type = "bookmark";
-                    url = "https://duckduckgo.com/";
-                    searchUrlTemplate = "https://duckduckgo.com/?q={argsUriEncoded}";
-                  };
-                  w = {
-                    type = "bookmark";
-                    url = "https://www.wikipedia.org/";
-                    searchUrlTemplate = "https://en.wikipedia.org/w/index.php?search={argsUriEncoded}";
-                  };
-                  gmaps = {
-                    type = "bookmark";
-                    url = "https://www.google.com/maps?hl=en";
-                    searchUrlTemplate = " https://www.google.com/maps/search/{argsUriEncoded}?hl=en";
-                  };
-                  nixp = {
-                    type = "bookmark";
-                    url = "https://search.nixos.org/packages?channel=unstable";
-                    searchUrlTemplate = "https://search.nixos.org/packages?channel=unstable&query={argsUriEncoded}";
-                  };
-                  nixo = {
-                    type = "bookmark";
-                    url = "https://search.nixos.org/options?channel=unstable";
-                    searchUrlTemplate = "https://search.nixos.org/options?channel=unstable&query={argsUriEncoded}";
-                  };
-                  nixh = {
-                    type = "bookmark";
-                    url = "https://search.nixos.org/options?channel=unstable&source=home_manager";
-                    searchUrlTemplate = "https://search.nixos.org/options?channel=unstable&source=home_manager&query={argsUriEncoded}";
-                  };
-                  wra = {
-                    type = "bookmark";
-                    url = "https://www.wolframalpha.com/";
-                    searchUrlTemplate = "https://www.wolframalpha.com/input?i={argsUriEncoded}";
-                  };
-                  archive = {
-                    type = "bookmark";
-                    url = "https://archive.ph/";
-                    searchUrlTemplate = "https://archive.ph/newest/{args}";
-                  };
-                  ccc = {
-                    type = "bookmark";
-                    url = "https://camelcamelcamel.com/";
-                    searchUrlTemplate = "https://camelcamelcamel.com/search?sq={argsUriEncoded}";
-                  };
-                  gh = {
-                    type = "bookmark";
-                    url = "https://github.com/";
-                    searchUrlTemplate = "https://github.com/search?q={argsUriEncoded}";
-                  };
-                  gl = {
-                    type = "bookmark";
-                    url = "https://gitlab.com/";
-                    searchUrlTemplate = "https://gitlab.com/search?search={argsUriEncoded}";
-                  };
-                };
-              };
-            };
           };
         };
 
@@ -184,7 +117,14 @@ lib.mkMerge [
 
         # Search Engines
         SearchEngines = {
-          Default = "Keyword Commands";
+          Default = "Search Router";
+          Add = [
+            {
+              Name = "Search Router";
+              URLTemplate = "http://localhost:${config.services.search-router.settings.port}/search?q={searchTerms}";
+              SuggestURLTemplate = "http://127.0.0.1:${config.services.search-router.settings.port}/suggest?q={searchTerms}";
+            }
+          ];
           Remove = [
             "Google"
             "DuckDuckGo"

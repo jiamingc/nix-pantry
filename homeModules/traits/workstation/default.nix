@@ -26,6 +26,7 @@
     mpris-proxy.enable = true;
     wlsunset.enable = true;
     easyeffects.enable = true;
+    search-router.enable = true;
   };
 
   custom.services = {

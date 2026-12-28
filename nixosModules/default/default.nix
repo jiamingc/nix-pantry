@@ -12,7 +12,10 @@
   ]
   ++ (lib.fileset.toList (lib.fileset.fileFilter (file: file.hasExt "nix") ./imports));
 
-  nixpkgs.overlays = lib.attrValues inputs.self.overlays;
+  nixpkgs.overlays = [
+    inputs.search-router.overlays.default
+  ]
+  ++ lib.attrValues inputs.self.overlays;
 
   home-manager.sharedModules = [ inputs.self.homeModules.default ];
   programs.nixvim.imports = [ (import ../../nixvim) ];
