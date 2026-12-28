@@ -121,8 +121,8 @@ lib.mkMerge [
           Add = [
             {
               Name = "Search Router";
-              URLTemplate = "http://localhost:${config.services.search-router.settings.port}/search?q={searchTerms}";
-              SuggestURLTemplate = "http://127.0.0.1:${config.services.search-router.settings.port}/suggest?q={searchTerms}";
+              URLTemplate = "http://localhost:${toString config.services.search-router.settings.port}/search?q={searchTerms}";
+              SuggestURLTemplate = "http://127.0.0.1:${toString config.services.search-router.settings.port}/suggest?q={searchTerms}";
             }
           ];
           Remove = [
