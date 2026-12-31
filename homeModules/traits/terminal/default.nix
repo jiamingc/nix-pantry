@@ -20,6 +20,7 @@
   home.packages = with pkgs; [
     file
     usbutils
+    usbeehive
     ldns
     p7zip
   ];
