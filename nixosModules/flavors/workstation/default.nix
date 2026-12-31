@@ -58,8 +58,7 @@
     fontconfig.enable = true;
     font-packages.enable = true;
     gtk.enable = true;
-    # disable because this breaks OpenCloud
-    # qt.enable = true;
+    qt.enable = true;
   };
 
   home-manager.users.primary = {

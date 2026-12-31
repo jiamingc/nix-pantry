@@ -38,8 +38,7 @@
   stylix.targets = {
     xresources.enable = true;
     gtk.enable = true;
-    # disable because this breaks OpenCloud
-    # qt.enable = true;
+    qt.enable = true;
   };
 
   xdg = {
