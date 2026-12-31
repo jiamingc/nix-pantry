@@ -95,9 +95,11 @@ in
     );
   };
 
-  qt = lib.mkIf (config.stylix.enable && config.stylix.targets.qt.enable) {
-    style.name = lib.mkForce "Fusion";
-    qt5ctSettings.Appearance.color_scheme_path = "${scheme}";
-    qt6ctSettings.Appearance.color_scheme_path = "${scheme}";
+  config = lib.mkIf (config.stylix.enable && config.stylix.targets.qt.enable) {
+    qt = {
+      style.name = lib.mkForce "Fusion";
+      qt5ctSettings.Appearance.color_scheme_path = "${scheme}";
+      qt6ctSettings.Appearance.color_scheme_path = "${scheme}";
+    };
   };
 }
